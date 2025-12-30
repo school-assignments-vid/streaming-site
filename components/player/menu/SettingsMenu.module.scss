@@ -1,0 +1,209 @@
+@use "../variables"as v;
+
+// --- SETTINGS GROUPS ---
+.settingsGroup {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 14px;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: v.$r-md;
+    margin-bottom: 4px;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+// --- CONTROLS: SLIDERS & BUTTONS ---
+.controlHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.controlLabel {
+    font-size: 13px;
+    font-weight: 500;
+    color: v.$c-text-secondary;
+}
+
+.controlValue {
+    font-size: 12px;
+    font-weight: 700;
+    color: v.$c-text-primary;
+    font-variant-numeric: tabular-nums;
+}
+
+.rangeWrapper {
+    position: relative;
+    height: 4px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    margin-top: 8px;
+    margin-bottom: 4px;
+}
+
+.rangeFill {
+    position: absolute;
+    height: 100%;
+    background: v.$c-white;
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+.menuRange {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    height: 20px;
+    position: absolute;
+    margin: 0;
+    outline: none;
+    z-index: 2;
+    cursor: pointer;
+    top: 50%;
+    transform: translateY(-50%);
+
+    &::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 16px;
+        height: 16px;
+        background: v.$c-white;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: transform 0.1s;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+
+        &:hover {
+            transform: scale(1.15);
+        }
+    }
+}
+
+.controlButtons {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    margin-top: 4px;
+
+    button {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.05);
+        color: v.$c-text-primary;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 8px;
+        border-radius: v.$r-sm;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        &:active {
+            transform: scale(0.98);
+            background: rgba(255, 255, 255, 0.15);
+        }
+    }
+}
+
+// --- COLOR GRID ---
+.colorGrid {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.colorItem {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    padding: 0;
+    border: 2px solid transparent;
+    cursor: pointer;
+    @include v.flex-center;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    background: transparent;
+
+    &:hover {
+        transform: scale(1.1);
+    }
+
+    &.active {
+        border-color: v.$c-white;
+        transform: scale(1.1);
+    }
+}
+
+.colorCircle {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-sizing: border-box;
+    @include v.flex-center;
+}
+
+// --- TOGGLE SWITCH ---
+.toggleSwitch {
+    width: 40px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 99px;
+    position: relative;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+    .switchThumb {
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        width: 18px;
+        height: 18px;
+        background: v.$c-white;
+        border-radius: 50%;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        transition: transform 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+        // Will change color in .on state
+    }
+
+    &:not(.noAnimate) {
+        .switchThumb {
+            transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1), background-color 0.2s ease;
+        }
+    }
+
+    &.on {
+        background: v.$c-white;
+        border-color: v.$c-white;
+
+        .switchThumb {
+            // Move thumb to the right
+            // 40px (width) - 2px (left) - 2px (desired right gap) - 18px (thumb) = 18px travel
+            transform: translateX(18px);
+            background: #000;
+        }
+    }
+
+    &.off {
+        &:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .switchThumb {
+            transform: translateX(0);
+        }
+    }
+}

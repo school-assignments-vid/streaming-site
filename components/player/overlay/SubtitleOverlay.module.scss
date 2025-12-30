@@ -1,0 +1,89 @@
+@use "../variables"as v;
+
+.markerOverlayContainer {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    z-index: v.$z-interface + 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.4s v.$ease-out-back;
+
+    &.controlsVisible {
+        transform: translate3d(0, -110px, 0);
+    }
+
+    .section.right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+    }
+}
+
+.markerGroup {
+    height: v.$h-control-pill;
+    background: v.$c-surface;
+    @include v.glass-panel;
+    border: 1px solid v.$c-glass-border;
+    border-radius: v.$r-full;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 2px;
+    box-shadow: v.$c-shadow-lg;
+
+    &.animateEntry {
+        animation: slideInMarker v.$dur-med v.$ease-out-back;
+    }
+}
+
+.markerBtn {
+    height: 100%;
+    padding: 0 20px;
+    border-radius: v.$r-full;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: none;
+    color: v.$c-text-primary;
+    cursor: pointer;
+
+    &:hover {
+        background: v.$c-surface-hover;
+    }
+}
+
+.iconWrapper {
+    display: flex;
+    align-items: center;
+    opacity: 0.9;
+}
+
+@keyframes slideInMarker {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .markerOverlayContainer {
+        right: 16px;
+        bottom: 16px;
+
+        &.controlsVisible {
+            transform: translate3d(0, -130px, 0);
+        }
+    }
+}

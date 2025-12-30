@@ -1,0 +1,265 @@
+@use "../variables"as v;
+
+// --- CONTAINER & LAYOUT ---
+.menuBackdrop {
+    @include v.abs-fill;
+    position: fixed;
+    z-index: 90;
+    background: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity v.$dur-fast ease-out;
+
+    &.open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+.menuContainer {
+    position: absolute;
+    bottom: 90px;
+    background: v.$c-surface;
+    @include v.glass-panel;
+    border: 1px solid v.$c-glass-border;
+    border-radius: v.$r-lg;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: v.$z-menu;
+    box-shadow: v.$c-shadow-lg;
+
+    // Hard constraint for maximum size
+    max-height: calc(100vh - 140px);
+
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+    pointer-events: none;
+    transition:
+        opacity 0.2s v.$ease-out-back,
+        transform 0.2s v.$ease-out-back,
+        height 0.3s v.$ease-out-back;
+
+    &.open {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+    }
+
+    &.positionRight {
+        right: 24px;
+        width: 320px;
+        transform-origin: bottom right;
+    }
+
+    &.positionCenter {
+        left: 50%;
+        transform: translateX(-50%) translateY(10px) scale(0.96);
+        transform-origin: bottom center;
+        width: 480px;
+
+        &.open {
+            transform: translateX(-50%) translateY(0) scale(1);
+        }
+    }
+}
+
+.menuInnerWrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    flex: 0 0 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.menuSliderWrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+// --- ANIMATIONS ---
+.menuContentSlide {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+
+    &.slideInRight {
+        animation: slideInRight 0.25s cubic-bezier(0.2, 0, 0.2, 1);
+    }
+
+    &.slideInLeft {
+        animation: slideInLeft 0.25s cubic-bezier(0.2, 0, 0.2, 1);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+// --- SCROLLBAR ---
+.menuScroll {
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    // Allow scroll area to expand/contract
+    flex: 1 1 auto;
+    min-height: 0;
+
+    // Firefox
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+
+    // Webkit Custom Scrollbar
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+        margin: 4px 0;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 99px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.4);
+            background-clip: content-box;
+        }
+    }
+}
+
+// --- SHARED HEADER ---
+.menuHeaderRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    gap: 12px;
+    flex-shrink: 0;
+    min-height: 52px;
+    background: rgba(255, 255, 255, 0.02);
+    z-index: 2;
+}
+
+.headerTitle {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: v.$c-text-secondary;
+    font-weight: 800;
+    flex: 1;
+    text-align: center;
+
+    &:first-child {
+        text-align: left;
+    }
+}
+
+.backBtn {
+    background: none;
+    border: none;
+    color: v.$c-text-primary;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    @include v.flex-center;
+    margin-left: -6px;
+    transition: background v.$dur-fast ease;
+
+    &:hover {
+        background: v.$c-surface-hover;
+    }
+
+    &:disabled {
+        opacity: 0.3;
+        cursor: default;
+    }
+}
+
+// --- MENU ITEMS (SHARED) ---
+.menuItem {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+    background: transparent;
+    border: none;
+    color: v.$c-text-primary;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    border-radius: v.$r-md;
+    cursor: pointer;
+    transition: all v.$dur-fast v.$ease-std;
+
+    // Subtle border for consistency
+    border: 1px solid transparent;
+
+    &:hover {
+        background: v.$c-surface-hover;
+    }
+
+    &.active {
+        background: v.$c-surface-active;
+        color: v.$c-accent;
+        border-color: rgba(255, 255, 255, 0.05);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    &.justifyBetween {
+        justify-content: space-between;
+    }
+}
+
+.menuItemLeft,
+.menuItemRight {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.menuItemRight {
+    font-size: 12px;
+    color: v.$c-text-tertiary;
+    gap: 4px;
+}

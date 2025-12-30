@@ -1,0 +1,75 @@
+// --- Colors ---
+$c-black: #000000;
+$c-white: #ffffff;
+
+// Surface Colors - Frosted Glass Base
+$c-surface: rgba(15, 15, 20, 0.5);
+$c-surface-hover: rgba(30, 30, 35, 0.6);
+$c-surface-active: rgba(40, 40, 45, 0.7);
+
+// Glass/Transparency effects
+$c-glass-border: transparent;
+
+// Text Levels
+$c-text-primary: rgba(255, 255, 255, 0.95);
+$c-text-secondary: rgba(255, 255, 255, 0.7);
+$c-text-tertiary: rgba(255, 255, 255, 0.5);
+$c-text-disabled: rgba(255, 255, 255, 0.3);
+
+// UI Elements
+$c-accent: #ffffff;
+$c-track-bg: rgba(255, 255, 255, 0.15);
+$c-track-buffer: rgba(255, 255, 255, 0.3);
+$c-shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.5);
+
+// --- Dimensions ---
+$h-control-pill: 48px;
+$r-sm: 6px;
+$r-md: 12px;
+$r-lg: 16px;
+$r-full: 999px;
+
+// --- Z-Indices ---
+$z-video: 0;
+$z-subtitles: 5;
+$z-loader: 20;
+$z-interface: 50;
+$z-menu: 100;
+$z-toast: 110;
+
+// --- Animations ---
+$ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+$ease-out-back: cubic-bezier(0.16, 1, 0.3, 1);
+$dur-fast: 0.2s;
+$dur-med: 0.3s;
+
+// --- Mixins ---
+@mixin abs-fill {
+    position: absolute;
+    inset: 0;
+}
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin glass-panel {
+    backdrop-filter: blur(20px) saturate(160%);
+}
+
+@mixin text-truncate($lines: 1) {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+@mixin focus-ring {
+    &:focus-visible {
+        outline: 2px solid $c-accent;
+        outline-offset: 2px;
+    }
+}

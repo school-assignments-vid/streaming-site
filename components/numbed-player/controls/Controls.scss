@@ -1,0 +1,185 @@
+@use "../variables"as v;
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .section {
+        display: flex;
+        gap: 16px;
+        flex: 1;
+        align-items: center;
+
+        &.right {
+            justify-content: flex-end;
+        }
+
+        &.left .control-group:first-child {
+            height: 64px;
+            width: 64px;
+
+            svg {
+                width: 32px;
+                height: 32px;
+            }
+        }
+    }
+}
+
+.control-group {
+    height: v.$h-control-pill;
+    background: v.$c-glass;
+    backdrop-filter: blur(10px);
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 2px;
+    transition: background-color 0.2s ease;
+
+    .separator {
+        width: 1px;
+        height: 40%;
+        background: v.$c-track-bg;
+        margin: 0 2px;
+    }
+
+    >button {
+        height: 100%;
+        aspect-ratio: 1 / 1;
+        background: transparent;
+        border: none;
+        border-radius: 50%;
+        color: v.$c-white;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+
+        &:hover {
+            background-color: v.$c-glass;
+        }
+    }
+
+    &.time-group {
+        padding: 0 20px;
+        gap: 6px;
+
+        .control-text {
+            font-size: 14px;
+            font-weight: 500;
+            font-feature-settings: "tnum";
+            font-variant-numeric: tabular-nums;
+
+            &.current {
+                color: v.$c-white;
+            }
+
+            &.divider {
+                color: rgba(v.$c-white, 0.4);
+            }
+
+            &.duration {
+                color: rgba(v.$c-white, 0.6);
+            }
+        }
+    }
+
+    .section.middle & {
+        .separator {
+            margin: 0 12px;
+        }
+
+        button.static-info {
+            aspect-ratio: auto;
+            width: auto;
+            padding: 0 18px;
+            border-radius: 999px;
+            font-size: 14px;
+        }
+    }
+
+    .volume-interactive-area {
+        height: 100%;
+        min-width: 44px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        transition: background-color 0.2s ease, padding-right 0.3s ease;
+
+        &:hover {
+            background-color: v.$c-glass;
+            padding-right: 12px;
+
+            .volume-slider-wrapper {
+                max-width: 80px;
+                opacity: 1;
+            }
+        }
+
+        .mute-btn {
+            height: 100%;
+            aspect-ratio: 1 / 1;
+            background: transparent;
+            border: none;
+            border-radius: 50%;
+            color: v.$c-white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            padding: 0;
+        }
+
+        .volume-slider-wrapper {
+            max-width: 0;
+            opacity: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            transition: max-width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+
+            input[type="range"] {
+                width: 60px;
+                min-width: 60px;
+                -webkit-appearance: none;
+                appearance: none;
+                height: 4px;
+                background: rgba(255, 255, 255, 0.3);
+                border-radius: 4px;
+                cursor: pointer;
+                outline: none;
+
+                &::-webkit-slider-thumb {
+                    -webkit-appearance: none;
+                    width: 0px;
+                    height: 4px;
+                    border-radius: 50%;
+                    background: v.$c-white;
+                    cursor: pointer;
+                    transition: transform 0.1s;
+
+                    &:hover {
+                        transform: scale(1.2);
+                    }
+                }
+
+                &::-moz-range-thumb {
+                    width: 0px;
+                    height: 4px;
+                    border-radius: 50%;
+                    background: v.$c-white;
+                    border: none;
+                    cursor: pointer;
+
+                    &:hover {
+                        transform: scale(1.2);
+                    }
+                }
+            }
+        }
+    }
+}

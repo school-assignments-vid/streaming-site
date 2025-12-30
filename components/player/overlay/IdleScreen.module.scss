@@ -1,0 +1,61 @@
+@use "../variables"as v;
+
+.idleOverlay {
+    @include v.abs-fill;
+    background: rgba(0, 0, 0, 0.7); // Darker overlay for idle
+    z-index: v.$z-interface - 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 10%;
+    pointer-events: none;
+    opacity: 0;
+    backdrop-filter: blur(0px) saturate(100%);
+
+    &.animated {
+        transition: opacity 0.6s v.$ease-out-back, backdrop-filter 0.6s ease;
+    }
+
+    &.visible {
+        opacity: 1;
+        backdrop-filter: blur(40px) saturate(160%);
+    }
+}
+
+.idleContent {
+    max-width: 700px;
+    color: v.$c-white;
+}
+
+.seriesTitle {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: v.$c-text-tertiary;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.episodeHeader {
+    font-size: 56px;
+    font-weight: 800;
+    margin: 0 0 24px 0;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+
+    .epNumber {
+        color: v.$c-text-disabled;
+        font-weight: 400;
+        margin-right: 12px;
+    }
+}
+
+.description {
+    font-size: 20px;
+    line-height: 1.6;
+    color: v.$c-text-secondary;
+    margin: 0;
+    max-width: 600px;
+    @include v.text-truncate(4);
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}

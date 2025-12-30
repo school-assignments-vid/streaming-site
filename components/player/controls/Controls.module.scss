@@ -1,0 +1,204 @@
+@use "../variables"as v;
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section {
+    display: flex;
+    gap: 16px;
+    flex: 1;
+    align-items: center;
+
+    &.middle {
+        flex: 2;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    &.right {
+        justify-content: flex-end;
+    }
+
+    &.left .controlGroup:first-child {
+        height: 64px;
+        width: 64px;
+
+        svg {
+            width: 28px;
+            height: 28px;
+            fill: v.$c-text-primary;
+        }
+    }
+}
+
+.controlGroup {
+    height: v.$h-control-pill;
+    background: v.$c-surface;
+    @include v.glass-panel;
+    border: none;
+    border-radius: v.$r-full;
+    display: flex;
+    align-items: center;
+    padding: 2px;
+
+    &.timeGroup {
+        padding: 0 20px;
+        gap: 6px;
+    }
+}
+
+.separator {
+    width: 1px;
+    height: 32%;
+    background: rgba(255, 255, 255, 0.15);
+    margin: 0 4px;
+}
+
+.controlBtn {
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    color: v.$c-text-primary;
+    cursor: pointer;
+    @include v.flex-center;
+    padding: 0;
+    transition: background v.$dur-fast ease, transform v.$dur-fast ease;
+    @include v.focus-ring;
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        // Removed scale transform as requested
+    }
+
+    svg {
+        stroke-width: 1.5;
+    }
+}
+
+.staticInfo {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+}
+
+.controlText {
+    font-size: 14px;
+
+    &.bold {
+        font-weight: 600;
+        color: v.$c-text-primary;
+    }
+
+    &.light {
+        font-weight: 400;
+        color: v.$c-text-secondary;
+    }
+
+    &.current {
+        color: v.$c-text-primary;
+        font-weight: 600;
+    }
+
+    &.divider {
+        color: v.$c-text-tertiary;
+        padding: 0 4px;
+    }
+
+    &.duration {
+        color: v.$c-text-tertiary;
+    }
+
+    font-feature-settings: "tnum";
+    font-variant-numeric: tabular-nums;
+}
+
+.volumeInteractiveArea {
+    height: 100%;
+    min-width: 44px;
+    border-radius: v.$r-full;
+    display: flex;
+    align-items: center;
+    padding-right: 0;
+    transition: background-color v.$dur-fast ease, padding-right v.$dur-med ease;
+
+    // Apply layout changes when expanded or hovered
+    &.expanded,
+    &:hover {
+        padding-right: 12px;
+
+        .volumeSliderWrapper {
+            max-width: 80px;
+            opacity: 1;
+        }
+    }
+
+    // Apply background color ONLY on hover
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    &.animated {
+        .volumeSliderWrapper {
+            transition: max-width v.$dur-med cubic-bezier(0.4, 0, 0.2, 1), opacity v.$dur-fast ease;
+        }
+    }
+
+    // Reset inner button styles
+    .controlBtn {
+        &:hover {
+            background-color: transparent;
+            transform: none;
+        }
+    }
+}
+
+.volumeSliderWrapper {
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.volumeSlider {
+    width: 60px;
+    min-width: 60px;
+    height: 20px;
+    -webkit-appearance: none;
+    appearance: none;
+    background-color: transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    outline: none;
+
+    // Track styling
+    background-size: 100% 4px;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: 10;
+
+    // Remove thumb visually but keep functional
+    &::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 0px; // Collapsed
+        height: 0px;
+        opacity: 0;
+        border: none;
+    }
+
+    // Firefox support
+    &::-moz-range-thumb {
+        width: 0;
+        height: 0;
+        border: none;
+        opacity: 0;
+    }
+}

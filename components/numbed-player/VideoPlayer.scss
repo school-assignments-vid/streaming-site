@@ -1,0 +1,80 @@
+@use "variables"as v;
+
+.player-root {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background-color: v.$c-black;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: v.$c-white;
+
+    user-select: none;
+    -webkit-user-select: none;
+
+    &.hide-cursor {
+        cursor: none;
+    }
+
+    .video-content {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        z-index: v.$z-video;
+    }
+
+    .loader-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: v.$z-loader;
+        background: rgba(0, 0, 0, 0.3);
+        pointer-events: none;
+
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-left-color: v.$c-white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+    }
+
+    .player-interface {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        padding: 24px;
+        z-index: v.$z-interface;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, transparent 100%);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        box-sizing: border-box;
+
+        transition: opacity 0.3s ease, transform 0.3s ease;
+        opacity: 1;
+        transform: translateY(0);
+
+        &.hidden {
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+        }
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}

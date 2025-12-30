@@ -1,0 +1,7 @@
+@use "../variables"as v;
+
+.languageList {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}

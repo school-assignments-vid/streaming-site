@@ -1,0 +1,169 @@
+@use "../variables"as v;
+
+// --- LIST ANIMATIONS ---
+.menuListContent {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    &.right {
+        animation: slideNext 0.3s cubic-bezier(0.2, 0, 0.2, 1);
+    }
+    
+    &.left {
+        animation: slidePrev 0.3s cubic-bezier(0.2, 0, 0.2, 1);
+    }
+}
+
+@keyframes slideNext {
+    from { transform: translateX(20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slidePrev {
+    from { transform: translateX(-20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+// --- EPISODE ITEM ---
+.episodeItem {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    padding: 10px;
+    gap: 16px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: v.$r-md;
+    cursor: pointer;
+    text-align: left;
+    transition: all v.$dur-fast ease;
+    margin-bottom: 4px;
+
+    &:hover {
+        background: v.$c-surface-hover;
+    }
+
+    &.active {
+        background: v.$c-surface-active;
+        border-color: transparent;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+}
+
+.epThumb {
+    width: 120px;
+    aspect-ratio: 16/9;
+    background: #111;
+    border-radius: v.$r-sm;
+    overflow: hidden;
+    flex-shrink: 0;
+    position: relative;
+    @include v.flex-center;
+    // Fix for corner radius clipping with backdrop filter
+    transform: translateZ(0); 
+}
+
+// --- INDICATOR ---
+.playingIndicator {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6); 
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    z-index: 5;
+    animation: fadeIn 0.3s ease;
+}
+
+.bar {
+    width: 4px;
+    background: v.$c-accent;
+    border-radius: 2px;
+    animation: equalizers 1s ease-in-out infinite;
+    &:nth-child(1) { height: 12px; animation-delay: 0s; }
+    &:nth-child(2) { height: 18px; animation-delay: 0.1s; }
+    &:nth-child(3) { height: 14px; animation-delay: 0.2s; }
+}
+
+@keyframes equalizers {
+    0%, 100% { transform: scaleY(0.5); opacity: 0.8; }
+    50% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+// --- ITEM DETAILS ---
+.epInfo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.epHeaderRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.epNum {
+    font-size: 11px;
+    font-weight: 700;
+    color: v.$c-text-primary;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    width: 24px;
+    height: 24px;
+    @include v.flex-center;
+    flex-shrink: 0;
+}
+
+.epTitle {
+    color: v.$c-text-primary;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.epDesc {
+    font-size: 13px;
+    color: v.$c-text-secondary;
+    @include v.text-truncate(2);
+}
+
+// --- SEASON HEADER ---
+// This is used alongside .menuHeaderRow from base
+.seasonHeader {
+    justify-content: space-between;
+}
+
+.seasonInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.seasonNumber {
+    font-size: 12px;
+    font-weight: 700;
+    color: v.$c-text-tertiary;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.seasonTitle {
+    font-size: 14px;
+    font-weight: 600;
+    color: v.$c-text-primary;
+}
+
+.seasonNav {
+    display: flex;
+    gap: 4px;
+}

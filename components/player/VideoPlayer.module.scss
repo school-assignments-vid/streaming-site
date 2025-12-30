@@ -1,0 +1,80 @@
+@use "variables"as v;
+
+.playerRoot {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background-color: v.$c-black;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: v.$c-text-primary;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+
+    &.hideCursor {
+        cursor: none;
+    }
+}
+
+.videoContent {
+    @include v.abs-fill;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: v.$z-video;
+}
+
+.playerInterface {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 24px;
+    z-index: v.$z-interface;
+    // Gradient creates a subtle backdrop for controls without being fully opaque
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-sizing: border-box;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity v.$dur-med ease, transform v.$dur-med ease;
+
+    &.hidden {
+        opacity: 0;
+        transform: translateY(20px);
+        pointer-events: none;
+    }
+}
+
+.loaderOverlay {
+    @include v.abs-fill;
+    @include v.flex-center;
+    z-index: v.$z-loader;
+    background: rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    opacity: 0;
+
+    &.active {
+        opacity: 1;
+    }
+
+    &.animated {
+        transition: opacity v.$dur-med ease;
+    }
+}
+
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid v.$c-glass-border;
+    border-left-color: v.$c-accent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

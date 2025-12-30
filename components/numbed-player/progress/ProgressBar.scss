@@ -1,0 +1,55 @@
+@use "../variables"as v;
+
+.progress-area {
+    width: 100%;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+
+    &:hover {
+        .track {
+            height: 6px;
+
+            .thumb {
+                transform: translate(-50%, -50%) scale(1.6);
+            }
+        }
+    }
+
+    .track {
+        position: relative;
+        width: 100%;
+        height: 4px;
+        background: v.$c-track-bg;
+        border-radius: 99px;
+        transition: height 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+        .buffer,
+        .filled {
+            position: absolute;
+            height: 100%;
+            border-radius: 99px;
+        }
+
+        .buffer {
+            background: v.$c-buffer;
+        }
+
+        .filled {
+            background: v.$c-white;
+        }
+
+        .thumb {
+            position: absolute;
+            top: 50%;
+            width: 12px;
+            height: 12px;
+            background: v.$c-white;
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(1);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    }
+}
